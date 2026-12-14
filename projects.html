@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Projects &amp; Case Studies | Nirmalya Sinha</title>
+    <meta name="description" content="16 engineering projects by Nirmalya Sinha across VLSI & Silicon, FPGA & Edge AI, Defence & UAVs, LearnVLSI, and Apply. SaaS.">
+    <meta property="og:title" content="Projects &amp; Case Studies | Nirmalya Sinha">
+    <meta property="og:description" content="Interactive Sky130 RTL-to-GDSII workbench, Logic Analyzer, and 16 verified builds across silicon, FPGAs, defence hardware, and cloud platforms.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/css/tailwind.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <canvas id="circuit-canvas" aria-hidden="true"></canvas>
+
+    <!-- Shared Navigation Header -->
+    <header id="header" class="py-3 px-4 sm:px-8 lg:px-14">
+        <nav class="container mx-auto flex justify-between items-center gap-4" aria-label="Primary Navigation">
+            <a href="index.html" class="text-xl sm:text-2xl font-bold tracking-tight" style="color: var(--text-heading);">
+                Nirmalya<span class="highlight">.</span>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-6">
+                <ul class="flex items-center space-x-6">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="projects.html" class="nav-link active" aria-current="page">Projects</a></li>
+                    <li><a href="vault.html" class="nav-link">Vault</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+                <div class="flex items-center gap-2.5">
+                    <button type="button" data-open-cmd class="icon-control-btn px-3 gap-1.5 text-xs font-mono-tech" aria-label="Open quick navigation palette">
+                        <i class="fas fa-terminal text-[11px]" aria-hidden="true"></i>
+                        <span>⌘K</span>
+                    </button>
+                    <button id="theme-toggle" type="button" class="icon-control-btn" aria-label="Switch theme" aria-pressed="true">
+                        <span class="theme-icon-sun"><i class="fas fa-sun text-sm" aria-hidden="true"></i></span>
+                        <span class="theme-icon-moon"><i class="fas fa-moon text-sm" aria-hidden="true"></i></span>
+                    </button>
+                    <a href="./assets/documents/CV_NirmalyaSinha.pdf" download="CV_NirmalyaSinha.pdf" class="btn-primary !py-2 !px-3.5 !min-h-[40px] !text-xs">
+                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i><span>Resume</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex lg:hidden items-center gap-2">
+                <button id="theme-toggle-mobile" type="button" class="icon-control-btn" aria-label="Toggle Light or Dark Theme">
+                    <span class="theme-icon-sun"><i class="fas fa-sun text-sm" aria-hidden="true"></i></span>
+                    <span class="theme-icon-moon"><i class="fas fa-moon text-sm" aria-hidden="true"></i></span>
+                </button>
+                <button id="menu-btn" type="button" class="icon-control-btn text-lg" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobile-menu" class="lg:hidden mt-3" aria-hidden="true">
+            <ul class="mobile-menu-panel flex flex-col items-center space-y-3 py-5 px-4 shadow-xl">
+                <li><a href="index.html" class="nav-link text-base">Home</a></li>
+                <li><a href="about.html" class="nav-link text-base">About</a></li>
+                <li><a href="projects.html" class="nav-link active text-base" aria-current="page">Projects</a></li>
+                <li><a href="vault.html" class="nav-link text-base">Vault</a></li>
+                <li><a href="contact.html" class="nav-link text-base">Contact</a></li>
+                <li class="pt-2 flex items-center gap-3">
+                    <button type="button" data-open-cmd class="btn-secondary !py-2 !px-4 !text-xs"><span>Search ⌘K</span></button>
+                    <a href="./assets/documents/CV_NirmalyaSinha.pdf" download="CV_NirmalyaSinha.pdf" class="btn-primary !py-2 !px-4 !text-xs">
+                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i><span>Resume</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <main id="main-content" class="pt-24 pb-20 px-4 sm:px-8 lg:px-14">
+        <div class="container mx-auto max-w-6xl">
+            <div class="pt-8 pb-8">
+                <p class="font-mono-tech text-xs uppercase tracking-widest highlight mb-2">01 / Workbench</p>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">Projects &amp; <span class="highlight">Case Studies</span></h1>
+                <p class="text-sm sm:text-base max-w-2xl" style="color: var(--text-muted);">
+                    Interactive silicon flow explorer, live signal waveform scrubber, and 16 verified builds across VLSI, FPGAs, edge AI, defence hardware, and cloud platforms.
+                </p>
+            </div>
+
+            <!-- Interactive Workbench: Sky130 Explorer + Mini Logic Analyzer -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12" aria-label="Interactive Hardware Workbench">
+                <!-- SkyWater 130nm 8-Stage Explorer -->
+                <div class="lg:col-span-7 surface-card p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <p class="font-mono-tech text-[11px] uppercase tracking-wider highlight">Interactive Silicon Flow</p>
+                            <h2 class="text-lg sm:text-xl font-bold">PicoRV32 SkyWater 130nm RTL-to-GDSII</h2>
+                        </div>
+                        <a href="vault.html?doc=picorv32-report" class="project-link-btn">
+                            <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                            <span>31-Page Report</span>
+                        </a>
+                    </div>
+
+                    <div id="sky130-stages" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+                        <button type="button" class="stage-btn active" data-stage="spec" aria-pressed="true">1. Spec</button>
+                        <button type="button" class="stage-btn" data-stage="rtl" aria-pressed="false">2. RTL</button>
+                        <button type="button" class="stage-btn" data-stage="sim" aria-pressed="false">3. Verilator</button>
+                        <button type="button" class="stage-btn" data-stage="synth" aria-pressed="false">4. Yosys</button>
+                        <button type="button" class="stage-btn" data-stage="lec" aria-pressed="false">5. Formal LEC</button>
+                        <button type="button" class="stage-btn" data-stage="pnr" aria-pressed="false">6. OpenROAD</button>
+                        <button type="button" class="stage-btn" data-stage="signoff" aria-pressed="false">7. DRC / LVS</button>
+                        <button type="button" class="stage-btn" data-stage="gds" aria-pressed="false">8. GDSII</button>
+                    </div>
+
+                    <div class="p-4 rounded-xl" style="background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle);">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <h3 id="sky130-stage-title" class="text-sm sm:text-base font-bold">Step 1: Design Specification &amp; Constraints</h3>
+                            <span id="sky130-stage-metric" class="tech-badge font-mono-tech">1.00 mm&sup2; Die &bull; 50 MHz Target</span>
+                        </div>
+                        <p id="sky130-stage-tool" class="font-mono-tech text-xs highlight mb-2">PDK: sky130A (sky130_fd_sc_hd) &bull; top.sdc &bull; pin_order.cfg</p>
+                        <p id="sky130-stage-desc" class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+                            Defined 50 MHz clock constraint (20.0 ns period, 0.25 ns uncertainty), 4 cardinal I/O pins (clk North, reset East, uart_tx South, uart_rx West), and 1000 &mu;m &times; 1000 &mu;m square die floorplan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4-Channel Interactive Mini Logic Analyzer -->
+                <div class="lg:col-span-5 surface-card p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div>
+                                <p class="font-mono-tech text-[11px] uppercase tracking-wider emerald-accent">Live Waveform Probe</p>
+                                <h2 class="text-lg font-bold">AXI4-Lite &amp; Fault Bus Analyzer</h2>
+                            </div>
+                            <span class="tech-badge font-mono-tech">50 MHz</span>
+                        </div>
+                        <canvas id="logic-analyzer-canvas" aria-label="Interactive 4-channel digital waveform analyzer"></canvas>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
+                        <code id="logic-analyzer-readout" class="font-mono-tech text-[11px] highlight">t = 76 ns | axi_valid = 1 (0x000000A5) | irq = OK</code>
+                        <span class="text-[11px]" style="color: var(--text-muted);">Hover to scrub</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Balanced 5-Pillar Filter Tabs -->
+            <div id="project-filters" class="flex flex-wrap gap-2.5 mb-8" role="group" aria-label="Filter projects by domain">
+                <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All (16)</button>
+                <button type="button" class="filter-tab" data-filter="vlsi-asic" aria-pressed="false">VLSI &amp; Silicon (2)</button>
+                <button type="button" class="filter-tab" data-filter="fpga-ai" aria-pressed="false">FPGA &amp; Edge AI (4)</button>
+                <button type="button" class="filter-tab" data-filter="defence-uavs" aria-pressed="false">Defence &amp; UAVs (5)</button>
+                <button type="button" class="filter-tab" data-filter="platforms-saas" aria-pressed="false">Platforms &amp; Full-Stack (5)</button>
+            </div>
+
+            <!-- Projects Grid (16 Verified Projects, Balanced Across All Domains) -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- 1. LearnVLSI (Vplay & eSim) -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="platforms-saas">
+                    <button type="button" class="media-trigger-btn" aria-label="Zoom LearnVLSI Vplay and eSim screenshot">
+                        <img src="assets/images/projects/LearnVLSI_Vplay.webp" width="1280" height="720" alt="LearnVLSI Vplay and eSim platform" data-caption="LearnVLSI (Vplay & eSim) • Cloud EDA & Verilog Learning Platform" loading="lazy">
+                    </button>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">Cloud EDA &bull; Udyam MSME</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">2026 – Present</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">LearnVLSI (Vplay &amp; eSim)</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            Browser-based VLSI education and cloud EDA suite combining 5 guided learning paths (20 lessons, 142 steps), 320 SystemVerilog questions, thin-client eSim, and rootless Podman OpenLane flows on Civo Linux with Caddy &amp; SQLite WAL. Backed by $1,120 AWS Activate and $500 MongoDB Atlas credits.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">OpenLane</span><span class="tech-pill">Podman</span><span class="tech-pill">SQLite WAL</span><span class="tech-pill">Caddy</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+                            <a href="https://learnvlsi.in" target="_blank" rel="noopener noreferrer" class="project-link-btn"><i class="fas fa-globe" aria-hidden="true"></i><span>learnvlsi.in</span></a>
+                            <a href="https://vplay.learnvlsi.in" target="_blank" rel="noopener noreferrer" class="project-link-btn"><i class="fas fa-code" aria-hidden="true"></i><span>Vplay</span></a>
+                            <a href="https://esim.learnvlsi.in" target="_blank" rel="noopener noreferrer" class="project-link-btn"><i class="fas fa-bolt" aria-hidden="true"></i><span>eSim</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. PicoRV32 SoC RTL-to-GDSII -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="vlsi-asic">
+                    <div class="aspect-video overflow-hidden border-b flex items-center justify-center p-4 hairline-stage" data-hairline="stack" role="img" aria-label="Isometric silicon layer stack diagram for PicoRV32 SkyWater 130nm SoC" style="background: var(--bg-surface-elevated); border-color: var(--border-subtle);"></div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">SkyWater 130nm ASIC</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">PicoRV32 SoC RTL-to-GDSII Physical Design</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            9-module Verilog-2005 SoC (RV32I + AXI4-Lite + Boot ROM + SRAM + UART) taken through OpenLane/OpenROAD physical design &amp; signoff: 1.00 mm&sup2; die, 50 MHz (+13.76 ns setup slack), 24,441 logic cells, 35.9 mW, 0 Magic DRC &amp; 0 Netgen LVS errors (85.88 MB top.gds).
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">OpenLane</span><span class="tech-pill">Sky130A</span><span class="tech-pill">Verilator</span><span class="tech-pill">Magic / Netgen</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+                            <a href="vault.html?doc=picorv32-report" class="project-link-btn"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>31p Report</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Acoustic Sentinel -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="fpga-ai">
+                    <div class="aspect-video overflow-hidden border-b flex items-center justify-center p-4 hairline-stage" data-hairline="dish" role="img" aria-label="Isometric parabolic dish illustration for Acoustic Sentinel counter-UAS detector" style="background: var(--bg-surface-elevated); border-color: var(--border-subtle);"></div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">Counter-UAS Edge AI</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Acoustic Sentinel — Offline Drone Detector</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            Passive counter-UAS system pairing a 25 cm parabolic dish and USB audio interface with an 83 KB TFLite Compact Separable CNN (21,250 params, &lt;3 ms CPU inference at 30 FPS) and a Rotor Harmonic Comb Filter. Achieved 97.5% real-flight accuracy (351/360), 98.9% playback, and 100% false-alarm rejection across a PyQt6 HUD and Android C++/Kotlin app.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">TFLite (83 KB)</span><span class="tech-pill">DSP Comb Filter</span><span class="tech-pill">PyQt6</span><span class="tech-pill">Android C++/Kotlin</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Apply. SaaS -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="platforms-saas">
+                    <div class="aspect-video overflow-hidden border-b flex items-center justify-center p-4 hairline-stage" data-hairline="vault" role="img" aria-label="Isometric secure vault diagram for Apply. STEM opportunity platform" style="background: var(--bg-surface-elevated); border-color: var(--border-subtle);"></div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">Live SaaS Platform</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">2026 – Present</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Apply. — Verified STEM Opportunity SaaS</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            Full-stack job and resume-tailoring platform built on Cloudflare Pages/Workers, an 8-table D1 database, R2 storage, and Firebase Auth (RS256 JWT). Runs 6-hourly public ATS ingestion with 3-tier verification badges and privacy-first client-side Typst WASM (<code class="font-mono-tech text-xs">typst.ts</code>) PDF rendering.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">Cloudflare Workers</span><span class="tech-pill">D1 &amp; R2</span><span class="tech-pill">Typst WASM</span><span class="tech-pill">Firebase RS256</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+                            <a href="https://apply.082005.xyz" target="_blank" rel="noopener noreferrer" class="project-link-btn"><i class="fas fa-globe" aria-hidden="true"></i><span>apply.082005.xyz</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. e-Yantra Logic Quest -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="vlsi-asic">
+                    <div class="aspect-video overflow-hidden border-b flex items-center justify-center p-4 hairline-stage" data-hairline="cabinet" role="img" aria-label="Isometric digital core architecture diagram for e-Yantra RV32I processor" style="background: var(--bg-surface-elevated); border-color: var(--border-subtle);"></div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">eYRC 2026-27</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">Nov 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">e-Yantra Logic Quest — 5-Stage RV32I CPU</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            5-stage pipelined RISC-V RV32I soft-core processor executing bare-metal C BFS pathfinding and an 80-bit PRESENT cipher in ~62 B RAM. Scored 76.88/100 on Stage 1 Task 3 (48.70/50 Task 3A + 28.18/30 Task 3B: 5/5 ModelSim, 20/20 unseen/mid-run resets, 10,734 LEs / 4,526 registers) with DE10-Standard FPGA porting.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">RV32I Pipeline</span><span class="tech-pill">Bare-Metal C</span><span class="tech-pill">PRESENT-80</span><span class="tech-pill">DE10-Standard</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. IIT (BHU) / VSSC Motor Fault Detection -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="fpga-ai">
+                    <button type="button" class="media-trigger-btn" aria-label="Zoom VSSC Motor Fault Detection ZCU-104 photo">
+                        <img src="assets/images/projects/IIT_BHU_Project.webp" width="1280" height="720" alt="Data-Driven Fault Detection in Electric Motors on Xilinx ZCU-104" data-caption="VSSC Motor Fault Detection on PYNQ-Z2 & ZCU-104 FPGAs (IIT BHU)" loading="lazy">
+                    </button>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">IIT (BHU) / VSSC</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">Jun – Jul 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Data-Driven Fault Detection in Electric Motors</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            VSSC-sponsored (RES-VSSC-2025-015) CWRU bearing fault classifier achieving 99.7%+ test accuracy with recording-disjoint validation, deployed as custom Vitis HLS IP on PYNQ-Z2 and Xilinx ZCU-104 FPGAs under Dr. Priya Ranjan Muduli.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">ZCU-104</span><span class="tech-pill">PYNQ-Z2</span><span class="tech-pill">Vitis HLS</span><span class="tech-pill">PyTorch</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+                            <a href="vault.html?doc=motor-fault-report-pdf" class="project-link-btn"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>Report</span></a>
+                            <a href="vault.html?doc=motor-fault-deck-pptx" class="project-link-btn"><i class="fas fa-file-powerpoint" aria-hidden="true"></i><span>Deck</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. ArmourTrack -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="defence-uavs">
+                    <button type="button" class="media-trigger-btn" aria-label="Zoom ArmourTrack hardware photo">
+                        <img src="assets/images/projects/Armor_Track.webp" width="1280" height="720" alt="ArmourTrack Defence Asset Accountability Hardware" data-caption="ArmourTrack • 1st Runner Up (484 Participants) at IEEE CRAFTATHON 2026" loading="lazy">
+                    </button>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">IEEE CRAFTATHON 2nd</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">Apr 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">ArmourTrack — Defence Asset Accountability</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            1st Runner Up across 484 participants at IEEE CRAFTATHON 2026. Combines ESP32 + RFID + GPS geofencing with RSA-signed QR authentication and a tamper-evident SHA-256 hash-chain custody ledger.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">ESP32</span><span class="tech-pill">RFID / GPS</span><span class="tech-pill">RSA / SHA-256</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+                            <a href="https://github.com/NirmalyaASinha/ArmourTrack" target="_blank" rel="noopener noreferrer" class="project-link-btn"><i class="fab fa-github" aria-hidden="true"></i><span>Code</span></a>
+                            <a href="vault.html?doc=armourtrack-report-pdf" class="project-link-btn"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>Report</span></a>
+                            <a href="vault.html?doc=armourtrack-showcase-pptx" class="project-link-btn"><i class="fas fa-file-powerpoint" aria-hidden="true"></i><span>Deck</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 8. Trishuli Early Warning -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="defence-uavs">
+                    <button type="button" class="media-trigger-btn" aria-label="Zoom Trishuli SIH 2026 presentation photo">
+                        <img src="assets/images/highlights/sih2026-presentation.png" width="1024" height="682" alt="Trishuli Early Warning SIH 2026 Presentation" data-caption="Trishuli Early Warning • SIH 2026 Top 10 Finalist (PS 26025)" class="object-[50%_25%]" loading="lazy">
+                    </button>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">SIH 2026 Top 10</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Trishuli — Mine-Subsidence Early Warning</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            Top 10 Finalist (~400 participants) in SIH 2026 (PS 26025). Low-cost ~&#8377;1,100/node ESP8266 wireless sensor mesh feeding a Raspberry Pi Edge ML pipeline for 94–97% accuracy ground-movement prediction at 0.2–0.3 ms inference latency.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">ESP8266 Mesh</span><span class="tech-pill">Raspberry Pi</span><span class="tech-pill">Edge ML</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+                            <a href="https://app.eraser.io/workspace/qGxw2sa0KMacZ1IiaSG6" target="_blank" rel="noopener noreferrer" class="project-link-btn"><i class="fas fa-diagram-project" aria-hidden="true"></i><span>Architecture</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 9. DROMAT -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="defence-uavs">
+                    <button type="button" class="media-trigger-btn" aria-label="Zoom DROMAT UAV SIH 2025 photo">
+                        <img src="assets/images/projects/SIH_2025.webp" width="1280" height="720" alt="DROMAT Disaster Response Autonomous UAV" data-caption="DROMAT • 6th Place at SIH 2025 RRU (SIH25047)" loading="lazy">
+                    </button>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">SIH 2025 &bull; 6th Place</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">2025</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">DROMAT — Disaster Response UAV Ecosystem</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            Autonomous Pixhawk + Raspberry Pi relief-delivery quadcopter for SIH 2025 (SIH25047), integrating A* obstacle-aware pathfinding, YOLOv8 victim localization, and 868 MHz LoRa long-range telemetry.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">Pixhawk</span><span class="tech-pill">YOLOv8</span><span class="tech-pill">A* Pathfinding</span><span class="tech-pill">868 MHz LoRa</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+                            <a href="vault.html?doc=dromat-ieee-pdf" class="project-link-btn"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>IEEE Paper</span></a>
+                            <a href="vault.html?doc=dromat-sih2025-pdf" class="project-link-btn"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>SIH Deck</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 10. D_One (DroneVision -> SWARM) -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="defence-uavs">
+                    <button type="button" class="media-trigger-btn" aria-label="Zoom D_One UAV Governor Showcase photo">
+                        <img src="assets/images/highlights/governor-uav-showcase.jpg" width="1600" height="1066" alt="D_One Autonomous Quadcopter Showcase" data-caption="D_One (DroneVision → SWARM) • Showcased to Hon'ble Governor of Tamil Nadu" class="object-[50%_25%]" loading="lazy">
+                    </button>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">Governor Showcase</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">2025</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">D_One (DroneVision &rarr; SWARM)</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            Custom-built X-frame quadcopter achieving 22.3 min flight endurance, &plusmn;1.5 m waypoint precision, and 850 m telemetry range, paired with a multi-drone Gazebo/SITL MAVLink swarm testbed.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">Pixhawk</span><span class="tech-pill">MAVLink / SITL</span><span class="tech-pill">Gazebo</span><span class="tech-pill">SolidWorks</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+                            <a href="vault.html?doc=dronevision-swarm-pdf" class="project-link-btn"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>Report</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 11. FPGA Prototyping (DE10-Lite & ForgeFPGA) -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="fpga-ai">
+                    <button type="button" class="media-trigger-btn" aria-label="Zoom Terasic DE10-Lite FPGA photo">
+                        <img src="assets/images/projects/de10-lite-fpga.webp" width="1280" height="720" alt="FPGA Prototyping on Terasic DE10-Lite and Renesas ForgeFPGA" data-caption="Terasic DE10-Lite & Renesas ForgeFPGA Hardware Prototyping" loading="lazy">
+                    </button>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">RTL &amp; Hardware Lab</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">2025 – 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">FPGA Prototyping — DE10-Lite &amp; ForgeFPGA</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            Hands-on RTL synthesis, timing closure, FSM verification, and peripheral interfacing across Terasic DE10-Lite (Intel MAX 10 / Quartus Prime) and Renesas ForgeFPGA low-power fabrics.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">Terasic DE10-Lite</span><span class="tech-pill">ForgeFPGA</span><span class="tech-pill">Quartus Prime</span><span class="tech-pill">Verilog</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 12. Secure POS System -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="defence-uavs">
+                    <button type="button" class="media-trigger-btn" aria-label="Zoom HackTheSpring 26 3rd Rank photo">
+                        <img src="assets/images/highlights/hackthespring26-prize.jpg" width="1920" height="1080" alt="Secure POS System 3rd Rank at HackTheSpring 26" data-caption="Secure POS System • 3rd Rank (80 Teams) at HackTheSpring '26, GEC Gandhinagar" class="object-[50%_25%]" loading="lazy">
+                    </button>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">HackTheSpring '26 &bull; 3rd</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">Feb 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Secure POS — Tamper-Resistant Hardware Auth</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            3rd Rank across 80 teams at GEC Gandhinagar. Hardware-backed point-of-sale authentication architecture preventing replay and terminal spoofing via signed transaction handshakes.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">Hardware Auth</span><span class="tech-pill">Embedded Crypto</span><span class="tech-pill">ESP32</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 13. E-Lab Campus Lab ERP -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="platforms-saas">
+                    <button type="button" class="media-trigger-btn" aria-label="Zoom E-Lab platform screenshot">
+                        <img src="assets/images/projects/E_Lab_Presentation.webp" width="1280" height="720" alt="E-Lab Campus Lab Management ERP" data-caption="E-Lab • Next.js 14 RBAC Lab ERP with ESP8266 + RFID-RC522 Telemetry" loading="lazy">
+                    </button>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">Full-Stack + IoT</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">2025</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">E-Lab — Campus Lab Inventory ERP</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            Role-based electronics lab inventory system built with Next.js 14, PostgreSQL, and Drizzle ORM, bridged to ESP8266 + RFID-RC522 hardware check-in/out stations for SASET labs.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">Next.js 14</span><span class="tech-pill">PostgreSQL</span><span class="tech-pill">Drizzle ORM</span><span class="tech-pill">RFID-RC522</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+                            <a href="https://elabsaset.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link-btn"><i class="fas fa-globe" aria-hidden="true"></i><span>Live</span></a>
+                            <a href="https://github.com/NirmalyaASinha/ElectronicLab" target="_blank" rel="noopener noreferrer" class="project-link-btn"><i class="fab fa-github" aria-hidden="true"></i><span>Code</span></a>
+                            <a href="vault.html?doc=elab-showcase-pptx" class="project-link-btn"><i class="fas fa-file-powerpoint" aria-hidden="true"></i><span>Deck</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 14. GreenWave -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="platforms-saas">
+                    <button type="button" class="media-trigger-btn" aria-label="Zoom GreenWave India Innovates 2026 photo">
+                        <img src="assets/images/projects/IndiaInnovates.webp" width="1280" height="720" alt="GreenWave Emergency Corridor Preemption" data-caption="GreenWave • India Innovates 2026 Finalist (4-Second Emergency Corridor Preemption)" loading="lazy">
+                    </button>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">India Innovates 2026 Finalist</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">GreenWave — Emergency Corridor Preemption</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            Civic V2I traffic-signal preemption system achieving 4-second green-corridor clearance for ambulances and emergency responders using live GPS telemetry and intersection orchestration.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">V2I Telemetry</span><span class="tech-pill">FastAPI</span><span class="tech-pill">Real-Time Maps</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+                            <a href="https://github.com/NirmalyaASinha/GreenWave" target="_blank" rel="noopener noreferrer" class="project-link-btn"><i class="fab fa-github" aria-hidden="true"></i><span>Code</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 15. ExpenseAI -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="fpga-ai">
+                    <div class="aspect-video overflow-hidden border-b flex items-center justify-center p-4 hairline-stage" data-hairline="slow" role="img" aria-label="Isometric local edge inference diagram for ExpenseAI" style="background: var(--bg-surface-elevated); border-color: var(--border-subtle);"></div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">Edge-LLM Research</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">2025</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">ExpenseAI — Privacy-First Edge-LLM</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            Local-first receipt extraction and automated expense categorization pipeline designed to run inference without streaming personal financial records to third-party cloud APIs.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">Edge LLM</span><span class="tech-pill">OCR Pipeline</span><span class="tech-pill">Python</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+                            <a href="https://github.com/NirmalyaASinha/Expense_AI" target="_blank" rel="noopener noreferrer" class="project-link-btn"><i class="fab fa-github" aria-hidden="true"></i><span>Code</span></a>
+                            <a href="vault.html?doc=expenseai-paper-pdf" class="project-link-btn"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>Paper</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 16. Smart Herd -->
+                <article class="project-card surface-card is-interactive flex flex-col overflow-hidden" data-category="platforms-saas">
+                    <div class="aspect-video overflow-hidden border-b flex items-center justify-center p-4 hairline-stage" data-hairline="relay" role="img" aria-label="Isometric telemetry relay diagram for Smart Herd MYOSA ESP32" style="background: var(--bg-surface-elevated); border-color: var(--border-subtle);"></div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="tech-badge">MYOSA IoT</span>
+                            <span class="font-mono-tech text-xs" style="color: var(--text-muted);">2025</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Smart Herd — MYOSA Sensor Fusion</h3>
+                        <p class="text-sm mb-4 flex-1" style="color: var(--text-secondary);">
+                            Livestock health and activity monitoring prototype combining a MYOSA ESP32 node with MPU6050 6-axis IMU motion tracking and SI7021 temperature/humidity sensing.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tech-pill">MYOSA ESP32</span><span class="tech-pill">MPU6050 IMU</span><span class="tech-pill">SI7021</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+                            <a href="vault.html?doc=smart-herd-docx" class="project-link-btn"><i class="fas fa-file-word" aria-hidden="true"></i><span>Report</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Image Lightbox Modal -->
+    <div id="image-lightbox" class="modal-backdrop flex-col" role="dialog" aria-modal="true" aria-label="Image preview">
+        <button id="lightbox-close" type="button" class="icon-control-btn absolute top-5 right-5 text-xl" aria-label="Close image preview">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="max-w-[92vw] max-h-[80vh] rounded-xl shadow-2xl object-contain">
+        <p id="lightbox-caption" class="mt-4 text-sm text-center max-w-2xl px-4 text-white"></p>
+    </div>
+
+    <footer class="py-7 px-4 text-center text-xs sm:text-sm">
+        <p>&copy; 2026 Nirmalya Sinha &bull; VLSI, FPGA, Edge AI &amp; Defence Hardware</p>
+    </footer>
+
+    <script src="assets/js/script.js" defer></script>
+    <script type="module" src="assets/js/hairline-cards.js"></script>
+</body>
+</html>
